@@ -4,14 +4,33 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pilloo.app"),
   title: "Pilloo — Feel the science of your daily stack",
   description:
     "Pilloo turns your daily supplements, lab markers, and health signals into one clear routine across iPhone, Dynamic Island, Apple Watch, and Apple Health.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Pilloo — Feel the science of your daily stack",
     description:
       "Scan bottles and lab PDFs in seconds, catch Rx interactions automatically, and log doses in one tap from Lock Screen, Dynamic Island, and Apple Watch.",
+    url: "https://pilloo.app",
+    siteName: "Pilloo",
     type: "website",
+    images: [
+      {
+        url: "/images/hero-stravo.webp",
+        alt: "Pilloo — Feel the science of your daily stack",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pilloo — Feel the science of your daily stack",
+    description:
+      "Scan bottles and lab PDFs in seconds, catch Rx interactions automatically, and log doses in one tap from Lock Screen, Dynamic Island, and Apple Watch.",
+    images: ["/images/hero-stravo.webp"],
   },
 };
 
