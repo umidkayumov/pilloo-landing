@@ -93,6 +93,41 @@ export function decodeFallbackStack(
   }
 }
 
+interface RawSharedStackItem {
+  id?: string;
+  name?: string;
+  strength?: string;
+  serving?: string;
+  category?: string;
+  icon?: string;
+  timeOfDay?: string;
+  time_of_day?: string;
+  timeWindow?: string;
+  time_window?: string;
+  mealCondition?: string;
+  meal_condition?: string;
+  pillColorHex?: number | null;
+  pill_color_hex?: number | null;
+  pillShape?: string | null;
+  pill_shape?: string | null;
+}
+
+function normalizeItem(raw: RawSharedStackItem, idx: number): SharedStackItem {
+  return {
+    id: raw.id || `item-${idx}`,
+    name: raw.name || "Supplement",
+    strength: raw.strength || "",
+    serving: raw.serving || "1 Capsule",
+    category: raw.category || "capsule",
+    icon: raw.icon || "medication",
+    timeOfDay: raw.timeOfDay || raw.time_of_day || "08:00",
+    timeWindow: (raw.timeWindow || raw.time_window || "morning").toLowerCase(),
+    mealCondition: raw.mealCondition || raw.meal_condition || "With food",
+    pillColorHex: raw.pillColorHex ?? raw.pill_color_hex ?? null,
+    pillShape: raw.pillShape ?? raw.pill_shape ?? null,
+  };
+}
+
 export async function resolveSharedStack(
   slug: string,
   fallbackParam?: string
@@ -118,9 +153,17 @@ export async function resolveSharedStack(
         }
       );
       if (response.ok) {
-        const data = (await response.json()) as SharedStackPayload | null;
+        const data = (await response.json()) as
+          | (Omit<SharedStackPayload, "items"> & {
+              items?: RawSharedStackItem[];
+            })
+          | null;
         if (data && Array.isArray(data.items)) {
-          return { ...data, isServerBacked: true };
+          return {
+            ...data,
+            items: data.items.map(normalizeItem),
+            isServerBacked: true,
+          };
         }
       }
     } catch {

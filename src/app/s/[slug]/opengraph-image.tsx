@@ -62,6 +62,7 @@ export default async function Image({
           </div>
           <div
             style={{
+              display: "flex",
               padding: "10px 20px",
               borderRadius: 999,
               border: "1px solid rgba(214,255,128,0.35)",
@@ -78,6 +79,7 @@ export default async function Image({
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
             style={{
+              display: "flex",
               fontSize: 56,
               fontWeight: 700,
               lineHeight: 1.08,
@@ -86,8 +88,14 @@ export default async function Image({
           >
             {title}
           </div>
-          <div style={{ fontSize: 24, color: "rgba(246,246,248,0.70)" }}>
-            Shared by {owner} · Copy safely into Pilloo with live NIH & Rx check
+          <div
+            style={{
+              display: "flex",
+              fontSize: 24,
+              color: "rgba(246,246,248,0.70)",
+            }}
+          >
+            {`Shared by ${owner} · Copy safely into Pilloo with live NIH & Rx check`}
           </div>
           {items.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 10 }}>
@@ -95,6 +103,7 @@ export default async function Image({
                 <div
                   key={item.id}
                   style={{
+                    display: "flex",
                     padding: "10px 18px",
                     borderRadius: 999,
                     background: "rgba(255,255,255,0.08)",
@@ -103,8 +112,7 @@ export default async function Image({
                     color: "#FFFFFF",
                   }}
                 >
-                  {item.name}
-                  {item.strength ? ` · ${item.strength}` : ""}
+                  {item.strength ? `${item.name} · ${item.strength}` : item.name}
                 </div>
               ))}
             </div>
