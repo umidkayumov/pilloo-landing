@@ -1,0 +1,147 @@
+export interface SharedStackItem {
+  id: string;
+  name: string;
+  strength: string;
+  serving: string;
+  category: string;
+  icon: string;
+  timeOfDay: string;
+  timeWindow: string;
+  mealCondition: string;
+  pillColorHex?: number | null;
+  pillShape?: string | null;
+}
+
+export interface SharedStackPayload {
+  id: string;
+  slug: string;
+  ownerDisplayName: string;
+  title: string;
+  goalTag?: string | null;
+  streakDays: number;
+  safetySummary?: string | null;
+  items: SharedStackItem[];
+  viewCount: number;
+  copyCount: number;
+  isServerBacked: boolean;
+}
+
+interface CompactItem {
+  n: string;
+  st?: string;
+  sv?: string;
+  c?: string;
+  ic?: string;
+  td?: string;
+  tw?: string;
+  mc?: string;
+  hx?: number | null;
+  sh?: string | null;
+}
+
+interface CompactPayload {
+  o?: string;
+  t?: string;
+  g?: string | null;
+  s?: number;
+  f?: string | null;
+  i?: CompactItem[];
+}
+
+export function decodeFallbackStack(
+  encoded: string | undefined,
+  slug: string
+): SharedStackPayload | null {
+  if (!encoded) return null;
+  try {
+    let base64 = encoded.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = base64.length % 4;
+    if (pad !== 0) {
+      base64 += "=".repeat(4 - pad);
+    }
+    const json = Buffer.from(base64, "base64").toString("utf8");
+    const compact = JSON.parse(json) as CompactPayload;
+    if (!compact || !Array.isArray(compact.i)) return null;
+
+    return {
+      id: `fallback-${slug}`,
+      slug,
+      ownerDisplayName: compact.o || "Pilloo Member",
+      title: compact.t || "Daily Supplement Stack",
+      goalTag: compact.g ?? null,
+      streakDays: typeof compact.s === "number" ? compact.s : 0,
+      safetySummary: compact.f ?? "Privacy-safe Pilloo stack",
+      items: compact.i.map((item, idx) => ({
+        id: `item-${idx}`,
+        name: item.n,
+        strength: item.st || "",
+        serving: item.sv || "1 Capsule",
+        category: item.c || "capsule",
+        icon: item.ic || "medication",
+        timeOfDay: item.td || "08:00",
+        timeWindow: item.tw || "morning",
+        mealCondition: item.mc || "With food",
+        pillColorHex: item.hx ?? null,
+        pillShape: item.sh ?? null,
+      })),
+      viewCount: 0,
+      copyCount: 0,
+      isServerBacked: false,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function resolveSharedStack(
+  slug: string,
+  fallbackParam?: string
+): Promise<SharedStackPayload | null> {
+  const supabaseUrl =
+    process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+  const supabaseKey =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.SUPABASE_PUBLISHABLE_KEY;
+
+  if (supabaseUrl && supabaseKey && slug) {
+    try {
+      const response = await fetch(
+        `${supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/get_shared_stack`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: supabaseKey,
+          },
+          body: JSON.stringify({ p_slug: slug }),
+          cache: "no-store",
+        }
+      );
+      if (response.ok) {
+        const data = (await response.json()) as SharedStackPayload | null;
+        if (data && Array.isArray(data.items)) {
+          return { ...data, isServerBacked: true };
+        }
+      }
+    } catch {
+      // Fall through to encoded query payload if present.
+    }
+  }
+
+  return decodeFallbackStack(fallbackParam, slug);
+}
+
+export function hexToCssColor(hex?: number | null): string {
+  if (typeof hex !== "number") return "#D6FF80";
+  return `#${(hex & 0xffffff).toString(16).padStart(6, "0")}`;
+}
+
+export function formatClock(hhmm: string): string {
+  const [hRaw, mRaw] = hhmm.split(":");
+  const h = Number(hRaw);
+  const m = Number(mRaw);
+  if (Number.isNaN(h) || Number.isNaN(m)) return hhmm;
+  const suffix = h >= 12 ? "PM" : "AM";
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return `${hour12}:${String(m).padStart(2, "0")} ${suffix}`;
+}
