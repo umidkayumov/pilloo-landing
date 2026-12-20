@@ -27,8 +27,9 @@ export default async function Image({
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "52px 60px",
-          background:
-            "radial-gradient(70% 52% at 78% -10%, rgba(234,27,64,0.62), rgba(234,27,64,0.14) 55%, transparent 80%), linear-gradient(180deg, rgba(234,27,64,0.52) 0%, rgba(234,27,64,0.14) 22%, #050506 58%)",
+          backgroundColor: "#050506",
+          backgroundImage:
+            "radial-gradient(circle at 78% 0%, rgba(234,27,64,0.58) 0%, rgba(234,27,64,0.12) 48%, rgba(5,5,6,0) 75%), linear-gradient(180deg, #6B0E22 0%, #24070E 26%, #050506 60%)",
           color: "#FFFFFF",
           fontFamily: "sans-serif",
         }}
