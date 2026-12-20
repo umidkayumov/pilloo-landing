@@ -188,3 +188,80 @@ export function formatClock(hhmm: string): string {
   const hour12 = h % 12 === 0 ? 12 : h % 12;
   return `${hour12}:${String(m).padStart(2, "0")} ${suffix}`;
 }
+
+export function formatClockParts(hhmm: string): { digits: string; period: string; minutes: number } {
+  const [hRaw, mRaw] = hhmm.split(":");
+  const h = Number(hRaw);
+  const m = Number(mRaw);
+  if (Number.isNaN(h) || Number.isNaN(m)) {
+    return { digits: hhmm, period: "", minutes: 480 };
+  }
+  const suffix = h >= 12 ? "PM" : "AM";
+  const hour12 = h % 12 === 0 ? 12 : h % 12;
+  return {
+    digits: `${String(hour12).padStart(2, "0")}:${String(m).padStart(2, "0")}`,
+    period: suffix,
+    minutes: Math.max(0, Math.min(1439, h * 60 + m)),
+  };
+}
+
+export interface AbsorptionHint {
+  badge: string;
+  detail: string;
+  tone: "coffee" | "meal" | "sleep" | "general";
+}
+
+export function getAbsorptionHint(item: SharedStackItem): AbsorptionHint | null {
+  const text = `${item.name} ${item.mealCondition}`.toLowerCase();
+  if (text.includes("iron") || text.includes("ferrous") || text.includes("ferritin")) {
+    return {
+      badge: "2h Coffee Buffer",
+      detail: "Space 2h from coffee/tea tannins & calcium for peak iron uptake.",
+      tone: "coffee",
+    };
+  }
+  if (text.includes("zinc")) {
+    return {
+      badge: "2h Coffee Buffer",
+      detail: "Polyphenols can blunt zinc uptake; pairs smoothly with a meal.",
+      tone: "coffee",
+    };
+  }
+  if (
+    text.includes("vitamin d") ||
+    text.includes("d3") ||
+    text.includes("k2") ||
+    text.includes("omega") ||
+    text.includes("fish oil") ||
+    text.includes("coq10") ||
+    text.includes("curcumin")
+  ) {
+    return {
+      badge: "Fat-Soluble Peak",
+      detail: "Absorbs up to 30–50% better alongside dietary fat.",
+      tone: "meal",
+    };
+  }
+  if (
+    text.includes("magnesium") ||
+    text.includes("glycinate") ||
+    text.includes("taurate") ||
+    text.includes("melatonin") ||
+    text.includes("theanine") ||
+    text.includes("before bed")
+  ) {
+    return {
+      badge: "Calm & Bioavailable",
+      detail: "Chelated mineral form — gentle on digestion and steady uptake.",
+      tone: "sleep",
+    };
+  }
+  if (text.includes("vitamin c") || text.includes("ascorb")) {
+    return {
+      badge: "Iron Synergy",
+      detail: "Water-soluble antioxidant; also enhances mineral absorption.",
+      tone: "general",
+    };
+  }
+  return null;
+}

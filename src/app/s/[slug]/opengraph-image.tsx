@@ -15,6 +15,7 @@ export default async function Image({
   const title = stack?.title ?? "Daily Supplement Stack";
   const owner = stack?.ownerDisplayName ?? "Pilloo Member";
   const items = stack?.items.slice(0, 6) ?? [];
+  const countStr = String(stack?.items.length ?? 0).padStart(2, "0");
 
   return new ImageResponse(
     (
@@ -25,13 +26,14 @@ export default async function Image({
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
+          padding: "52px 60px",
           background:
-            "radial-gradient(circle at 85% 12%, rgba(214,255,128,0.22), transparent 46%), radial-gradient(circle at 18% 92%, rgba(237,31,67,0.22), transparent 46%), #050506",
-          color: "#F6F6F8",
+            "radial-gradient(70% 52% at 78% -10%, rgba(234,27,64,0.62), rgba(234,27,64,0.14) 55%, transparent 80%), linear-gradient(180deg, rgba(234,27,64,0.52) 0%, rgba(234,27,64,0.14) 22%, #050506 58%)",
+          color: "#FFFFFF",
           fontFamily: "sans-serif",
         }}
       >
+        {/* Top Row: Brand + Protocol Pill */}
         <div
           style={{
             display: "flex",
@@ -42,9 +44,9 @@ export default async function Image({
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div
               style={{
-                width: 40,
-                height: 40,
-                borderRadius: 12,
+                width: 42,
+                height: 42,
+                borderRadius: 13,
                 background: "#D6FF80",
                 color: "#050506",
                 display: "flex",
@@ -56,34 +58,52 @@ export default async function Image({
             >
               p
             </div>
-            <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: -0.5 }}>
-              pilloo
+            <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: -0.6 }}>
+              Pilloo.
             </span>
           </div>
-          <div
-            style={{
-              display: "flex",
-              padding: "10px 20px",
-              borderRadius: 999,
-              border: "1px solid rgba(214,255,128,0.35)",
-              background: "rgba(214,255,128,0.12)",
-              color: "#D6FF80",
-              fontSize: 20,
-              fontWeight: 600,
-            }}
-          >
-            {stack?.goalTag ?? "Verified Stack"}
+
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div
+              style={{
+                display: "flex",
+                padding: "9px 18px",
+                borderRadius: 999,
+                border: "1px solid rgba(255,255,255,0.22)",
+                background: "rgba(5,5,6,0.55)",
+                color: "#FFFFFF",
+                fontSize: 18,
+                fontWeight: 600,
+              }}
+            >
+              {`${countStr} DAILY DOSES`}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                padding: "9px 20px",
+                borderRadius: 999,
+                border: "1px solid rgba(214,255,128,0.45)",
+                background: "rgba(74,118,32,0.45)",
+                color: "#E8FFB8",
+                fontSize: 18,
+                fontWeight: 600,
+              }}
+            >
+              {stack?.goalTag ?? "NIH Verified"}
+            </div>
           </div>
         </div>
 
+        {/* Center Hero */}
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
             style={{
               display: "flex",
-              fontSize: 56,
+              fontSize: 58,
               fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: -1.5,
+              lineHeight: 1.06,
+              letterSpacing: -1.8,
             }}
           >
             {title}
@@ -91,47 +111,74 @@ export default async function Image({
           <div
             style={{
               display: "flex",
-              fontSize: 24,
-              color: "rgba(246,246,248,0.70)",
+              fontSize: 23,
+              color: "rgba(255,255,255,0.72)",
             }}
           >
-            {`Shared by ${owner} · Copy safely into Pilloo with live NIH & Rx check`}
+            {`Curated by ${owner} · Copy into Pilloo with live NIH & Rx safety check`}
           </div>
+
           {items.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 10 }}>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: 12,
+                marginTop: 8,
+              }}
+            >
               {items.map((item) => (
                 <div
                   key={item.id}
                   style={{
                     display: "flex",
+                    alignItems: "center",
+                    gap: 10,
                     padding: "10px 18px",
                     borderRadius: 999,
-                    background: "rgba(255,255,255,0.08)",
-                    border: "1px solid rgba(255,255,255,0.14)",
-                    fontSize: 20,
+                    background: "rgba(255,255,255,0.07)",
+                    border: "1px solid rgba(255,255,255,0.16)",
+                    fontSize: 19,
                     color: "#FFFFFF",
                   }}
                 >
-                  {item.strength ? `${item.name} · ${item.strength}` : item.name}
+                  <div
+                    style={{
+                      display: "flex",
+                      width: 10,
+                      height: 10,
+                      borderRadius: 999,
+                      background:
+                        item.timeWindow === "morning"
+                          ? "#DF7734"
+                          : item.timeWindow === "afternoon"
+                          ? "#78A2FF"
+                          : "#EA1B40",
+                    }}
+                  />
+                  <span>
+                    {item.strength ? `${item.name} · ${item.strength}` : item.name}
+                  </span>
                 </div>
               ))}
             </div>
           )}
         </div>
 
+        {/* Bottom Telemetry Bar */}
         <div
           style={{
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
+            borderTop: "1px solid rgba(255,255,255,0.14)",
             paddingTop: 22,
-            fontSize: 22,
-            color: "rgba(246,246,248,0.58)",
+            fontSize: 21,
+            color: "rgba(255,255,255,0.62)",
           }}
         >
-          <span>pilloo.app/s/{slug}</span>
-          <span style={{ color: "#D6FF80", fontWeight: 600 }}>
+          <span>{`pilloo.app/s/${slug}`}</span>
+          <span style={{ color: "#EA1B40", fontWeight: 700 }}>
             Feel the science of your daily stack
           </span>
         </div>
