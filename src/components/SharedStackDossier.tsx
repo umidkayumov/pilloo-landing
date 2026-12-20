@@ -159,7 +159,7 @@ export function SharedStackDossier({
   qrSvg,
 }: SharedStackDossierProps) {
   const [activeWindow, setActiveWindow] = useState<WindowKey>("all");
-  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const [focusedIds, setFocusedIds] = useState<string[]>([]);
   const [copiedLink, setCopiedLink] = useState(false);
   const qrDialogRef = useRef<HTMLDialogElement | null>(null);
 
@@ -188,6 +188,33 @@ export function SharedStackDossier({
     if (activeWindow === "all") return normalizedItems;
     return normalizedItems.filter((item) => item.safeWin === activeWindow);
   }, [normalizedItems, activeWindow]);
+
+  // Group doses within 25 minutes into a single cluster node so same-time stacks (e.g. 3 pills at 8:00 AM) never overlap.
+  const timelineClusters = useMemo(() => {
+    type Cluster = {
+      key: string;
+      minutes: number;
+      timeOfDay: string;
+      window: Exclude<WindowKey, "all">;
+      items: typeof normalizedItems;
+    };
+    const clusters: Cluster[] = [];
+    for (const item of normalizedItems) {
+      const prev = clusters[clusters.length - 1];
+      if (prev && Math.abs(item.clock.minutes - prev.minutes) <= 25) {
+        prev.items.push(item);
+      } else {
+        clusters.push({
+          key: `${item.timeOfDay}-${item.id}`,
+          minutes: item.clock.minutes,
+          timeOfDay: item.timeOfDay,
+          window: item.safeWin,
+          items: [item],
+        });
+      }
+    }
+    return clusters;
+  }, [normalizedItems]);
 
   const activeWindowLabels = useMemo(() => {
     const out: string[] = [];
@@ -527,7 +554,7 @@ export function SharedStackDossier({
                     disabled={disabled}
                     onClick={() => {
                       setActiveWindow(tab.key);
-                      setFocusedId(null);
+                      setFocusedIds([]);
                     }}
                     className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       selected
@@ -560,9 +587,9 @@ export function SharedStackDossier({
             </div>
           </div>
 
-          {/* Horizontal 24h timeline plot */}
-          <div className="mt-7 overflow-x-auto pb-2">
-            <div className="relative min-w-[540px] pt-10 pb-6">
+          {/* Horizontal 24h timeline plot — clustered by time slot with edge-aware labels */}
+          <div className="mt-7">
+            <div className="relative px-3 pt-10 pb-5 sm:px-5">
               {/* Base hairline rail */}
               <div className="relative h-2 rounded-full bg-white/[0.06]">
                 {/* Window color bands along 24h rail */}
@@ -594,25 +621,40 @@ export function SharedStackDossier({
                   }}
                 />
 
-                {/* Plotted supplement nodes */}
-                {normalizedItems.map((item, idx) => {
+                {/* Clustered supplement nodes — zero overlapping labels or clipped edges */}
+                {timelineClusters.map((cluster) => {
                   const pct = Math.max(
-                    4,
-                    Math.min(96, (item.clock.minutes / 1439) * 100)
+                    3,
+                    Math.min(97, (cluster.minutes / 1439) * 100)
                   );
-                  const meta = WINDOW_META[item.safeWin];
+                  const meta = WINDOW_META[cluster.window];
+                  const clusterIds = cluster.items.map((i) => i.id);
                   const isDimmed =
-                    activeWindow !== "all" && item.safeWin !== activeWindow;
-                  const isFocused = focusedId === item.id;
-                  const staggerUp = idx % 2 === 1;
+                    activeWindow !== "all" &&
+                    !cluster.items.some((i) => i.safeWin === activeWindow);
+                  const isFocused =
+                    clusterIds.length > 0 &&
+                    clusterIds.every((id) => focusedIds.includes(id)) &&
+                    focusedIds.length === clusterIds.length;
+                  const count = cluster.items.length;
+
+                  const labelAlign =
+                    pct < 16
+                      ? "left-0 translate-x-0"
+                      : pct > 84
+                      ? "right-0 left-auto translate-x-0"
+                      : "left-1/2 -translate-x-1/2";
 
                   return (
                     <button
-                      key={item.id}
+                      key={cluster.key}
                       type="button"
                       onClick={() => {
-                        setFocusedId(isFocused ? null : item.id);
-                        if (activeWindow !== "all" && item.safeWin !== activeWindow) {
+                        setFocusedIds(isFocused ? [] : clusterIds);
+                        if (
+                          activeWindow !== "all" &&
+                          !cluster.items.some((i) => i.safeWin === activeWindow)
+                        ) {
                           setActiveWindow("all");
                         }
                       }}
@@ -622,25 +664,25 @@ export function SharedStackDossier({
                       }`}
                     >
                       <span
-                        className={`block h-4 w-4 rounded-full border-2 border-white transition-transform duration-200 ${
-                          isFocused ? "scale-125" : "group-hover:scale-125"
-                        }`}
+                        className={`flex items-center justify-center rounded-full border-2 border-white font-mono text-[10px] font-bold text-white transition-transform duration-200 ${
+                          count > 1 ? "h-6 w-6" : "h-4.5 w-4.5"
+                        } ${isFocused ? "scale-115" : "group-hover:scale-115"}`}
                         style={{
                           backgroundColor: meta.accent,
-                          boxShadow: `0 0 14px ${meta.dotGlow}`,
+                          boxShadow: `0 0 16px ${meta.dotGlow}`,
                         }}
-                      />
+                      >
+                        {count > 1 ? count : null}
+                      </span>
                       <span
-                        className={`pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] transition-all ${
-                          staggerUp ? "-top-9" : "-top-7"
-                        } ${
+                        className={`pointer-events-none absolute -top-9 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] transition-all ${labelAlign} ${
                           isFocused
-                            ? "border-white/40 bg-white text-[#050506] font-semibold"
+                            ? "border-white/50 bg-white font-semibold text-[#050506]"
                             : "border-white/15 bg-[#0B0B0F]/95 text-white/85 group-hover:border-white/35"
                         }`}
                       >
-                        {item.name.split(" ").slice(0, 2).join(" ")} ·{" "}
-                        {formatClock(item.timeOfDay)}
+                        {formatClock(cluster.timeOfDay)}
+                        {count > 1 ? ` · ${count} doses` : ""}
                       </span>
                     </button>
                   );
@@ -650,11 +692,57 @@ export function SharedStackDossier({
               {/* Time axis labels */}
               <div className="mt-4 flex justify-between font-mono text-[10px] text-white/40">
                 <span>12 AM</span>
-                <span>6 AM · Morning</span>
-                <span>12 PM · Midday</span>
-                <span>6 PM · Evening</span>
+                <span>6 AM</span>
+                <span>12 PM</span>
+                <span>6 PM</span>
                 <span>12 AM</span>
               </div>
+            </div>
+
+            {/* Clean wrapped time-slot legend below rail — never overlaps or clips */}
+            <div className="mt-2 flex flex-wrap gap-2">
+              {timelineClusters.map((cluster) => {
+                const meta = WINDOW_META[cluster.window];
+                const clusterIds = cluster.items.map((i) => i.id);
+                const isFocused =
+                  clusterIds.length > 0 &&
+                  clusterIds.every((id) => focusedIds.includes(id)) &&
+                  focusedIds.length === clusterIds.length;
+                const names = cluster.items.map((i) => i.name).join(" · ");
+
+                return (
+                  <button
+                    key={`chip-${cluster.key}`}
+                    type="button"
+                    onClick={() => {
+                      setFocusedIds(isFocused ? [] : clusterIds);
+                      if (
+                        activeWindow !== "all" &&
+                        !cluster.items.some((i) => i.safeWin === activeWindow)
+                      ) {
+                        setActiveWindow("all");
+                      }
+                    }}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-left text-[11px] transition ${
+                      isFocused
+                        ? "border-white/40 bg-white/12 text-white"
+                        : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25 hover:text-white"
+                    }`}
+                  >
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{
+                        backgroundColor: meta.accent,
+                        boxShadow: `0 0 8px ${meta.dotGlow}`,
+                      }}
+                    />
+                    <span className="font-mono text-[10.5px] font-semibold text-white">
+                      {formatClock(cluster.timeOfDay)}
+                    </span>
+                    <span className="text-white/60">{names}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </motion.section>
@@ -667,10 +755,10 @@ export function SharedStackDossier({
                 ? `All scheduled supplements (${visibleItems.length})`
                 : `${WINDOW_META[activeWindow].label} stack (${visibleItems.length})`}
             </h2>
-            {focusedId && (
+            {focusedIds.length > 0 && (
               <button
                 type="button"
-                onClick={() => setFocusedId(null)}
+                onClick={() => setFocusedIds([])}
                 className="font-mono text-[11px] text-[#EA1B40] hover:underline"
               >
                 Clear highlight
@@ -683,7 +771,7 @@ export function SharedStackDossier({
               {visibleItems.map((item) => {
                 const meta = WINDOW_META[item.safeWin];
                 const WindowIcon = meta.icon;
-                const isFocused = focusedId === item.id;
+                const isFocused = focusedIds.includes(item.id);
 
                 return (
                   <motion.article
@@ -694,7 +782,9 @@ export function SharedStackDossier({
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                     onClick={() =>
-                      setFocusedId(isFocused ? null : item.id)
+                      setFocusedIds(
+                        isFocused && focusedIds.length === 1 ? [] : [item.id]
+                      )
                     }
                     className={`${meta.panelClass} cursor-pointer overflow-hidden rounded-[30px] p-6 transition-transform duration-200 hover:-translate-y-0.5 ${
                       isFocused ? "ring-2 ring-white/55" : ""
