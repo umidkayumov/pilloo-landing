@@ -71,11 +71,11 @@ const ROUTINE_MODES = [
 ];
 
 const ECOSYSTEM_ITEMS = [
-  { name: "Apple Health (Read-Only)", icon: Heart },
+  { name: "Apple Health", icon: Heart },
   { name: "Apple Watch", icon: Watch },
   { name: "Dynamic Island", icon: Smartphone },
-  { name: "NIH DSLD Registry", icon: FlaskConical },
-  { name: "13 Rx Safety Classes", icon: ShieldCheck },
+  { name: "NIH DSLD", icon: FlaskConical },
+  { name: "13 Rx Classes", icon: ShieldCheck },
   { name: "On-Device Gemma 4", icon: Lock },
 ];
 
@@ -95,7 +95,7 @@ export function HeroSection() {
 
   return (
     <section id="top" ref={sectionRef} className="relative bg-[#050506]">
-      <div className="relative min-h-[90vh] lg:min-h-[94vh] flex flex-col justify-center overflow-hidden pt-28 pb-20 sm:pt-32">
+      <div className="relative min-h-[90vh] lg:min-h-[94vh] flex flex-col justify-center overflow-hidden pt-24 pb-16 sm:pt-32 sm:pb-20">
         {/* Original full-bleed Stravo motion hero image with subtle parallax */}
         <motion.div
           style={prefersReduced ? undefined : { y: bgY }}
@@ -143,12 +143,12 @@ export function HeroSection() {
         />
 
         <div className="relative z-10 mx-auto w-full max-w-[1180px] px-6 sm:px-8">
-          <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Editorial Column + Inline Waitlist */}
-            <div className="lg:col-span-7 pb-4">
+            <div className="lg:col-span-7 pb-2 lg:pb-4">
               <RevealBlock preset="eyebrow" mode="mount" delay={0}>
                 <EyebrowPill
-                  label="iPhone & Apple Watch · Early Access Waitlist"
+                  label="iOS & Watch · Early Access"
                   lightGlass
                 />
               </RevealBlock>
@@ -159,38 +159,38 @@ export function HeroSection() {
                 stagger={0.05}
                 delay={0.04}
                 lines={["Make every", "dose", "count."]}
-                className="mt-6 text-[clamp(3.2rem,6.4vw,5.25rem)] font-normal leading-[1.03] tracking-[-0.04em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.3)]"
+                className="mt-5 sm:mt-6 text-[clamp(2.85rem,11vw,5.25rem)] font-normal leading-[1.03] tracking-[-0.04em] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.3)]"
               />
 
               <motion.div
                 initial={prefersReduced ? false : { opacity: 0, scaleX: 0 }}
                 animate={{ opacity: 1, scaleX: 1 }}
                 transition={{ ...PICO_BLOCK_SPRING, delay: 0.2 }}
-                className="mt-7 h-px w-full max-w-[440px] origin-left bg-white/18"
+                className="mt-6 sm:mt-7 h-px w-full max-w-[490px] origin-left bg-white/18"
               />
 
               <RevealBlock preset="intro" mode="mount" delay={0.22}>
-                <p className="mt-5 max-w-[460px] text-[14.5px] leading-[1.65] text-white/82">
+                <p className="mt-4 sm:mt-5 max-w-[460px] text-[14px] sm:text-[14.5px] leading-[1.65] text-white/85">
                   Scan supplement bottles and lab PDFs in seconds, check Rx
                   conflicts and NIH upper limits before you stack, and log doses
                   in one tap from Dynamic Island or Apple Watch.
                 </p>
               </RevealBlock>
 
-              <RevealBlock preset="cta" mode="mount" delay={0.3} className="mt-7">
+              <RevealBlock preset="cta" mode="mount" delay={0.3} className="mt-6 sm:mt-7">
                 <WaitlistForm
                   source="hero"
                   variant="hero"
                   buttonLabel="Join Waitlist"
                 />
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-white/62">
+                <div className="mt-4 flex flex-col items-start gap-2 text-[12px] text-white/65 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3.5 sm:gap-y-1.5">
                   <span>Free tier included · Native iOS 17+ &amp; watchOS</span>
-                  <span aria-hidden="true" className="text-white/30">
+                  <span aria-hidden="true" className="hidden text-white/30 sm:inline">
                     ·
                   </span>
                   <Link
                     href="/s/foundational-daily"
-                    className="inline-flex items-center gap-1 text-white/88 underline-offset-4 transition-colors hover:text-white hover:underline"
+                    className="inline-flex items-center gap-1 text-white/90 underline-offset-4 transition-colors hover:text-white hover:underline"
                   >
                     <span>Inspect a live stack</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -211,7 +211,7 @@ export function HeroSection() {
                 delay: 0.22,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="lg:col-span-5 flex justify-start lg:justify-end"
+              className="lg:col-span-5 flex justify-center lg:justify-end"
             >
               <motion.div
                 whileHover={prefersReduced ? undefined : { y: -4, scale: 1.01 }}
@@ -383,14 +383,14 @@ export function HeroSection() {
       {/* Real Native Capabilities & Sources Strip */}
       <div className="relative z-10 border-t border-white/[0.06] bg-[#050506]">
         <div className="mx-auto max-w-[1180px] px-6 py-8 sm:px-8">
-          <div className="grid grid-cols-2 items-center gap-6 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 items-center gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
             {ECOSYSTEM_ITEMS.map(({ name, icon: Icon }) => (
               <div
                 key={name}
-                className="flex items-center justify-center gap-2 text-white/75 transition-opacity hover:opacity-100 opacity-85"
+                className="flex items-center justify-start sm:justify-center gap-2 text-white/75 transition-opacity hover:opacity-100 opacity-85"
               >
                 <Icon className="h-4 w-4 shrink-0 text-white" />
-                <span className="text-[12.5px] font-medium tracking-[-0.01em] text-white">
+                <span className="whitespace-nowrap text-[12px] sm:text-[12.5px] font-medium tracking-[-0.01em] text-white">
                   {name}
                 </span>
               </div>

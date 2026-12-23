@@ -80,16 +80,16 @@ export function SampleStacksSection() {
                 </p>
 
                 {/* Actual scheduled doses preview */}
-                <ul className="mt-5 space-y-2 border-t border-white/[0.07] pt-4">
+                <ul className="mt-5 space-y-2.5 border-t border-white/[0.07] pt-4">
                   {stack.payload.items.map((item) => (
                     <li
                       key={item.id}
-                      className="flex items-center justify-between gap-3 text-[12.5px]"
+                      className="flex items-baseline justify-between gap-3 text-[12.5px] leading-snug"
                     >
-                      <span className="truncate text-white/88">
+                      <span className="min-w-0 text-white/88">
                         {item.name}
                         {item.strength ? (
-                          <span className="text-white/45">
+                          <span className="text-white/48">
                             {" "}
                             · {item.strength}
                           </span>

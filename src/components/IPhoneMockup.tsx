@@ -237,11 +237,11 @@ export function IPhoneMockup({
         className="pointer-events-none absolute inset-0"
       />
 
-      {/* Cropped Showcase Stage — matches mobile-app.framer.media's overflow-clip framing */}
-      <div className="relative flex h-[560px] sm:h-[650px] w-full items-start justify-center overflow-clip pt-6 sm:pt-8">
+      {/* Cropped Showcase Stage — proportional framing across 375px mobile through desktop */}
+      <div className="relative flex h-[540px] min-[400px]:h-[600px] sm:h-[650px] w-full items-start justify-center overflow-clip pt-5 sm:pt-8">
         {/* Scaled rigid 414x796 hardware + 3D screen unit (zero alignment drift across breakpoints) */}
         <div
-          className="relative shrink-0 origin-top scale-[0.76] min-[420px]:scale-[0.84] sm:scale-[0.9] lg:scale-[0.87] xl:scale-[0.92]"
+          className="relative shrink-0 origin-top scale-[0.65] min-[400px]:scale-[0.72] sm:scale-[0.86] lg:scale-[0.87] xl:scale-[0.92]"
           style={{ width: CANVAS_W, height: CANVAS_H }}
         >
           {/* Ambient depth shadow behind titanium frame */}
@@ -599,9 +599,9 @@ export function IPhoneMockup({
           }}
         />
 
-        {/* Signature Floating White Pill Badge (exact mobile-app.framer.media 02 Focus placement) */}
+        {/* Signature Floating White Pill Badge */}
         {floatingBadge && (
-          <div className="absolute bottom-6 left-5 sm:bottom-8 sm:left-8 z-30">
+          <div className="absolute bottom-4 left-4 sm:bottom-8 sm:left-8 z-30">
             <AnimatePresence mode="wait">
               <motion.div
                 key={floatingBadge.label}

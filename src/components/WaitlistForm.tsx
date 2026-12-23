@@ -108,12 +108,12 @@ export function WaitlistForm({
             placeholder="you@example.com"
             autoComplete="email"
             disabled={state === "submitting"}
-            className="h-10 flex-1 border-b border-white/18 bg-transparent text-[13px] text-white placeholder:text-white/45 focus:border-white/60 focus:outline-none disabled:opacity-60"
+            className="h-11 min-w-0 flex-1 border-b border-white/22 bg-transparent text-base sm:text-[13.5px] text-white placeholder:text-white/50 focus:border-white/65 focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={state === "submitting"}
-            className="pf-btn-ruby inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-[12.5px] font-medium text-white transition-all cursor-pointer disabled:opacity-60"
+            className="pf-btn-ruby inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-5 text-[13px] font-medium text-white transition-all cursor-pointer disabled:opacity-60"
           >
             {state === "submitting" ? (
               <>
@@ -130,14 +130,14 @@ export function WaitlistForm({
         {state === "success" && (
           <p
             role="status"
-            className="mt-2.5 inline-flex items-start gap-1.5 text-[11.5px] leading-relaxed text-[#D6FF80]"
+            className="mt-2.5 inline-flex items-start gap-1.5 text-[12px] leading-relaxed text-[#D6FF80]"
           >
             <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             <span>{feedback}</span>
           </p>
         )}
         {state === "error" && (
-          <p role="alert" className="mt-2.5 text-[11.5px] text-[#FF7D8E]">
+          <p role="alert" className="mt-2.5 text-[12px] text-[#FF7D8E]">
             {feedback}
           </p>
         )}
@@ -151,7 +151,7 @@ export function WaitlistForm({
         <div
           role="radiogroup"
           aria-label="Preferred platform"
-          className="mb-3.5 flex flex-wrap items-center gap-2"
+          className="mb-4 flex flex-wrap items-center gap-2"
         >
           {PLATFORM_OPTIONS.map((opt) => {
             const active = platform === opt.id;
@@ -162,10 +162,10 @@ export function WaitlistForm({
                 role="radio"
                 aria-checked={active}
                 onClick={() => setPlatform(opt.id)}
-                className={`rounded-full border px-3.5 py-1.5 text-[11.5px] font-medium transition-colors cursor-pointer ${
+                className={`min-h-[40px] rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer ${
                   active
                     ? "border-white/35 bg-white text-[#050506]"
-                    : "border-white/12 bg-white/[0.04] text-white/70 hover:border-white/25 hover:text-white"
+                    : "border-white/14 bg-white/[0.04] text-white/75 hover:border-white/28 hover:text-white"
                 }`}
               >
                 {opt.label}
@@ -177,8 +177,8 @@ export function WaitlistForm({
 
       <form
         onSubmit={handleSubmit}
-        className={`flex flex-col gap-2.5 sm:flex-row sm:items-center ${
-          variant === "hero" ? "max-w-[440px]" : "max-w-[520px]"
+        className={`flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-2.5 ${
+          variant === "hero" ? "max-w-[490px]" : "max-w-[540px]"
         }`}
       >
         <label htmlFor={inputId} className="sr-only">
@@ -196,21 +196,22 @@ export function WaitlistForm({
         <input
           id={inputId}
           type="email"
+          inputMode="email"
           required
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
             if (state !== "idle") setState("idle");
           }}
-          placeholder="Enter your email for early access"
+          placeholder="Enter your email"
           autoComplete="email"
           disabled={state === "submitting"}
-          className="h-12 flex-1 rounded-full border border-white/18 bg-black/55 px-5 text-[13.5px] text-white placeholder:text-white/45 backdrop-blur-md transition-colors focus:border-white/45 focus:outline-none disabled:opacity-60"
+          className="block h-12 w-full shrink-0 sm:w-auto sm:flex-1 sm:min-w-0 rounded-full border border-white/24 bg-black/68 px-5 text-base sm:text-[14px] leading-none text-white placeholder:text-white/55 backdrop-blur-md transition-colors focus:border-white/60 focus:outline-none focus:ring-2 focus:ring-white/15 disabled:opacity-60"
         />
         <button
           type="submit"
           disabled={state === "submitting"}
-          className="pf-btn-crimson group inline-flex h-12 shrink-0 items-center justify-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[13px] font-medium text-white transition-all duration-200 cursor-pointer disabled:opacity-60"
+          className="pf-btn-crimson group inline-flex h-12 w-full sm:w-auto shrink-0 items-center justify-between sm:justify-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[13.5px] font-medium text-white transition-all duration-200 cursor-pointer disabled:opacity-60"
         >
           <span>
             {state === "submitting"
@@ -219,7 +220,7 @@ export function WaitlistForm({
                 ? "On the list"
                 : buttonLabel}
           </span>
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#070709] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#070709] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
             {state === "submitting" ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin text-white" />
             ) : state === "success" ? (
@@ -234,14 +235,14 @@ export function WaitlistForm({
       {state === "success" && (
         <p
           role="status"
-          className="mt-3 inline-flex items-start gap-2 text-[12px] leading-relaxed text-[#D6FF80]"
+          className="mt-3 inline-flex items-start gap-2 text-[12.5px] leading-relaxed text-[#D6FF80]"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{feedback}</span>
         </p>
       )}
       {state === "error" && (
-        <p role="alert" className="mt-3 text-[12px] text-[#FF7D8E]">
+        <p role="alert" className="mt-3 text-[12.5px] text-[#FF7D8E]">
           {feedback}
         </p>
       )}

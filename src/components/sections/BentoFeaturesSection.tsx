@@ -221,11 +221,11 @@ export function BentoFeaturesSection() {
               <div className="relative flex flex-col items-center justify-center gap-4 sm:col-span-6 sm:h-full sm:justify-between">
                 <div
                   aria-hidden="true"
-                  className="hidden sm:flex -mt-9 h-[74px] w-[80%] items-end gap-3 overflow-hidden rounded-full border border-[#5B8DEF]/30 bg-gradient-to-b from-[#173668]/70 via-[#0E203F]/85 to-[#0A1426]/95 px-5 pb-3 shadow-[inset_0_-1px_12px_rgba(95,152,255,0.28)] opacity-65"
+                  className="hidden lg:flex -mt-9 h-[74px] w-[80%] items-end gap-3 overflow-hidden rounded-full border border-[#5B8DEF]/30 bg-gradient-to-b from-[#173668]/70 via-[#0E203F]/85 to-[#0A1426]/95 px-5 pb-3 shadow-[inset_0_-1px_12px_rgba(95,152,255,0.28)] opacity-60"
                 >
-                  <span className="text-[11px] font-mono text-white/75">
-                    Meal Window · D3 + Omega-3
-                  </span>
+                  <span className="h-9 w-9 shrink-0 rounded-full bg-white/10 blur-[2px]" />
+                  <span className="h-7 w-7 shrink-0 rounded-full bg-[#6FA1FF]/25 blur-[2px]" />
+                  <span className="mb-2 h-2.5 w-24 rounded-full bg-white/15 blur-[1.5px]" />
                 </div>
 
                 <motion.div
@@ -247,14 +247,17 @@ export function BentoFeaturesSection() {
                   </div>
                 </motion.div>
 
-                <div className="relative flex w-full justify-center sm:-mb-7">
+                <div className="relative flex w-full justify-center lg:-mb-7">
                   <div
                     aria-hidden="true"
-                    className="hidden sm:flex h-[74px] w-[80%] items-start gap-3 overflow-hidden rounded-full border border-[#E07A55]/30 bg-gradient-to-r from-[#50241A]/85 via-[#3B131C]/90 to-[#290B16]/92 px-5 pt-3 shadow-[inset_0_1px_12px_rgba(245,140,95,0.28)] opacity-85"
-                  />
+                    className="hidden lg:flex h-[74px] w-[80%] items-start gap-3 overflow-hidden rounded-full border border-[#E07A55]/30 bg-gradient-to-r from-[#50241A]/85 via-[#3B131C]/90 to-[#290B16]/92 px-5 pt-3 shadow-[inset_0_1px_12px_rgba(245,140,95,0.28)] opacity-85"
+                  >
+                    <span className="h-9 w-9 shrink-0 rounded-full bg-black/50 blur-[2px]" />
+                    <span className="mt-1 h-5 w-5 shrink-0 rounded-full bg-[#FF8A4C]/55 blur-[3px]" />
+                  </div>
                   <a
                     href="#features"
-                    className="group/btn sm:absolute sm:-top-1 sm:left-1/2 sm:-translate-x-1/2 flex items-center justify-between gap-4 rounded-full border border-white/24 bg-[#3D261C]/90 pl-5 pr-1.5 py-1.5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,235,215,0.34),0_12px_28px_rgba(0,0,0,0.65)] transition-colors hover:bg-[#4d3024]"
+                    className="group/btn lg:absolute lg:-top-1 lg:left-1/2 lg:-translate-x-1/2 flex items-center justify-between gap-4 rounded-full border border-white/24 bg-[#3D261C]/90 pl-5 pr-1.5 py-1.5 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,235,215,0.34),0_12px_28px_rgba(0,0,0,0.65)] transition-colors hover:bg-[#4d3024]"
                   >
                     <span className="whitespace-nowrap text-[11.5px] font-medium text-white/95">
                       Explore All Features

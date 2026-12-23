@@ -66,7 +66,7 @@ export function ManifestoAndFaqSection() {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(255,140,120,0.08) 0%, rgba(16,8,14,0.22) 55%, #050506 100%)",
+                "linear-gradient(180deg, rgba(10,6,12,0.42) 0%, rgba(10,6,12,0.46) 55%, #050506 100%)",
             }}
           />
 
@@ -114,8 +114,8 @@ export function ManifestoAndFaqSection() {
                       onClick={() => setActiveWord(idx)}
                       className={`text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.08] tracking-[-0.035em] transition-all duration-300 cursor-pointer ${
                         isLit
-                          ? "text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.45)]"
-                          : "text-white/32 hover:text-white/70"
+                          ? "text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.5)]"
+                          : "text-white/55 hover:text-white/85"
                       }`}
                     >
                       {word}

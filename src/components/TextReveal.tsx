@@ -22,7 +22,7 @@ export const PICO_BLOCK_SPRING: Transition = {
 
 export const PICO_VIEWPORT = {
   once: true,
-  amount: 0.25,
+  amount: 0.08,
 } as const;
 
 export interface TextRevealSegment {
