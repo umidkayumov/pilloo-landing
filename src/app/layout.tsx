@@ -5,32 +5,32 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://pilloo.app"),
-  title: "Pilloo — Feel the science of your daily stack",
+  title: "Pilloo — Supplement routines, NIH safety checks & 1-tap iOS logging",
   description:
-    "Pilloo turns your daily supplements, lab markers, and health signals into one clear routine across iPhone, Dynamic Island, Apple Watch, and Apple Health.",
+    "Scan supplement bottles and lab PDFs in seconds, check 13 Rx interaction classes and 20 NIH upper limits, space doses around coffee and meals, and log in one tap from Dynamic Island or Apple Watch.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Pilloo — Feel the science of your daily stack",
+    title: "Pilloo — Supplement routines, NIH safety checks & 1-tap iOS logging",
     description:
-      "Scan bottles and lab PDFs in seconds, catch Rx interactions automatically, and log doses in one tap from Lock Screen, Dynamic Island, and Apple Watch.",
+      "Native iOS & Apple Watch supplement tracker with free NIH DSLD barcode lookup, Rx & upper-limit screening, live Coffee Buffer, and optional on-device Gemma 4 offline AI.",
     url: "https://pilloo.app",
     siteName: "Pilloo",
     type: "website",
     images: [
       {
-        url: "/images/hero-stravo.webp",
-        alt: "Pilloo — Feel the science of your daily stack",
+        url: "/images/hero-wellness-hd.webp",
+        alt: "Pilloo — Daily supplement routine and safety for iPhone and Apple Watch",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pilloo — Feel the science of your daily stack",
+    title: "Pilloo — Supplement routines, NIH safety checks & 1-tap iOS logging",
     description:
-      "Scan bottles and lab PDFs in seconds, catch Rx interactions automatically, and log doses in one tap from Lock Screen, Dynamic Island, and Apple Watch.",
-    images: ["/images/hero-stravo.webp"],
+      "Native iOS & Apple Watch supplement tracker with free NIH DSLD barcode lookup, Rx & upper-limit screening, live Coffee Buffer, and optional on-device Gemma 4 offline AI.",
+    images: ["/images/hero-wellness-hd.webp"],
   },
 };
 

@@ -6,8 +6,10 @@ import { Navbar } from "@/components/sections/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { BentoFeaturesSection } from "@/components/sections/BentoFeaturesSection";
 import { AppShowcaseSection } from "@/components/sections/AppShowcaseSection";
-import { StoriesCarouselSection } from "@/components/sections/StoriesCarouselSection";
+import { SampleStacksSection } from "@/components/sections/SampleStacksSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
+import { PricingSection } from "@/components/sections/PricingSection";
+import { PrivacyAndSourcesSection } from "@/components/sections/PrivacyAndSourcesSection";
 import { PostsSection } from "@/components/sections/PostsSection";
 import { ManifestoAndFaqSection } from "@/components/sections/ManifestoAndFaqSection";
 import { FooterSection } from "@/components/sections/FooterSection";
@@ -21,8 +23,10 @@ export default function HomePage() {
           <HeroSection />
           <BentoFeaturesSection />
           <AppShowcaseSection />
-          <StoriesCarouselSection />
+          <SampleStacksSection />
           <HowItWorksSection />
+          <PricingSection />
+          <PrivacyAndSourcesSection />
           <PostsSection />
           <ManifestoAndFaqSection />
         </main>

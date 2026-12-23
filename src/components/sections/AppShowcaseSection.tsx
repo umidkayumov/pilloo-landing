@@ -32,91 +32,91 @@ interface AppFeature {
 const APP_FEATURES: AppFeature[] = [
   {
     id: "scanner",
-    tag: "3-Second OCR",
-    title: "Bottle, Barcode & Lab PDF Scanner",
+    tag: "Free NIH DSLD",
+    title: "Barcode, Label OCR & Lab PDF Scanner",
     summary:
-      "Point your camera at any supplement bottle, UPC barcode, or bloodwork PDF — zero manual typing.",
+      "Scan any UPC/EAN barcode for free via the NIH DSLD registry, photograph Supplement Facts panels, or import bloodwork PDFs.",
     detail:
-      "Cross-references the NIH Dietary Supplement Label Database (DSLD) and parses Vitamin D, Ferritin, B12, and Magnesium labs automatically.",
+      "Barcode lookups use zero AI scan quota. Lab PDF OCR extracts 14 core biomarkers — including 25-OH Vitamin D, Ferritin, B12, Folate, ApoB, and RBC Magnesium — straight into your timeline.",
     screenImage: "/images/app-screens/scanner.webp",
     screenAlt:
-      "Pilloo native iOS Bottle Scanner screen with instant NIH DSLD barcode lookup and label OCR modes",
-    badgeLabel: "NIH DSLD · Barcode OCR",
+      "Pilloo native iOS Bottle Scanner screen with instant free NIH DSLD barcode lookup and Front label / Facts panel OCR modes",
+    badgeLabel: "NIH DSLD · 0 AI quota used",
     accentColor: "#A3C6FF",
     icon: ScanLine,
   },
   {
     id: "safety",
-    tag: "Clinical Safety",
-    title: "Rx Interaction & Upper-Limit Radar",
+    tag: "13 Rx · 20 UL",
+    title: "Rx Interaction & NIH Upper-Limit Radar",
     summary:
-      "Catches prescription conflicts and hidden overlapping nutrient totals across your whole cabinet.",
+      "Screens 13 clinical prescription–supplement interaction classes and totals overlapping nutrients across your entire cabinet.",
     detail:
-      "Flags major drug interactions (like Warfarin + Vitamin K or Levothyroxine + Iron spacing) and warns before stacked bottles exceed NIH safe upper limits.",
+      "Flags major cautions (Warfarin + Vitamin K, SSRIs + St. John’s Wort/5-HTP), 4-hour spacing rules (Levothyroxine + Iron/Calcium), and overlapping Vitamin D, Zinc, Iron, or B6 totals — citing NIH ODS fact sheets. Educational screen only.",
     screenImage: "/images/app-screens/safety.webp",
     screenAlt:
-      "Pilloo native iOS Rx Interaction Safety screen showing major Warfarin and Vitamin D3 + K2 NIH interaction warning",
-    badgeLabel: "2 Rx Conflicts Flagged",
+      "Pilloo native iOS Rx Interaction Safety screen showing Warfarin and Vitamin D3 + K2 NIH interaction caution",
+    badgeLabel: "NIH-cited Rx screen",
     accentColor: "#ED1F43",
     icon: ShieldAlert,
   },
   {
     id: "onetap",
     tag: "Zero Friction",
-    title: "1-Tap Logging on Dynamic Island & Watch",
+    title: "1-Tap Logging on Dynamic Island, Watch & NFC",
     summary:
-      "Log or snooze doses straight from Lock Screen, Dynamic Island, Apple Watch, Siri, or NFC stickers.",
+      "Log or snooze doses straight from Lock Screen, Dynamic Island, StandBy widgets, Apple Watch, Siri, or NFC pillbox stickers.",
     detail:
-      "Live Activities keep today’s active dose right on your Lock Screen with instant Take and +15m buttons — even without opening the app.",
+      "Dose cards render each pill’s real shape and two-tone color so you recognize what is in your hand, and offline-first logging syncs automatically once you’re back online.",
     screenImage: "/images/app-screens/today.webp",
     screenAlt:
-      "Pilloo native iOS Today dashboard showing Up Next Omega-3 Ultra Pure Take and Snooze actions and 50% Daily Progress dot-matrix card",
-    badgeLabel: "Tap to log Omega-3",
+      "Pilloo native iOS Today dashboard showing Up Next Omega-3 Take and Snooze actions and Daily Progress dot-matrix card",
+    badgeLabel: "Tap to test 1-tap log",
     accentColor: "#D6FF80",
     icon: Smartphone,
   },
   {
     id: "timing",
     tag: "Absorption Science",
-    title: "Smart Timing, Cycling & Travel Shift",
+    title: "Coffee Buffer, Wake-Anchor & Travel Shift",
     summary:
-      "Spaces competing minerals, pairs fat-soluble vitamins with meals, and adapts across time zones.",
+      "Push iron and zinc 2 hours past coffee in one tap, adapt automatically when you sleep in, and shift doses across time zones.",
     detail:
-      "Supports cycling protocols (like 5 days on / 2 off) and calculates safe circadian shifts when flying so you never double-dose on jet lag.",
+      "Supports live Meal Windows for fat-soluble vitamins, on/off cycling schedules (like 5 days on / 2 off), Wake-Anchored adaptation from Apple Health sleep end times, and 1-tap reversible jet-lag shifts.",
     screenImage: "/images/app-screens/schedule.webp",
     screenAlt:
-      "Pilloo native iOS Schedule screen with weekly day strip and Morning and Afternoon luminous neon supplement cards",
-    badgeLabel: "Smart Meal Anchors",
+      "Pilloo native iOS Schedule screen with weekly day strip and Morning and Afternoon supplement schedule cards",
+    badgeLabel: "Coffee Buffer & Wake Anchor",
     accentColor: "#D992FF",
     icon: Clock,
   },
   {
     id: "experiments",
     tag: "N-of-1 Trials",
-    title: "Self-Experiments & Apple Health Sync",
+    title: "14-Day Self-Experiments & Apple Health Sync",
     summary:
-      "Run 14- or 30-day structured trials to prove whether a supplement actually improves your sleep or energy.",
+      "Run structured 14- or 30-day personal trials comparing sleep, overnight HRV, and daily feel against your prior baseline.",
     detail:
-      "Pairs 10-second daily feel check-ins with Apple Health sleep duration and HRV to deliver an objective Keep or Drop verdict.",
+      "Pairs 10-second sleep, energy, focus, and digestion check-ins with read-only Apple Health Sleep Analysis and SDNN HRV — so you keep what measurably helps and stop paying for what doesn’t.",
     screenImage: "/images/app-screens/insights.webp",
     screenAlt:
-      "Pilloo native iOS Adherence Monitor Insights screen showing 100% Weekly Adherence, Daily Completion chart, and 8-day streak cards",
-    badgeLabel: "100% Weekly Adherence",
+      "Pilloo native iOS Adherence Monitor Insights screen showing Weekly Adherence, Daily Completion chart, and streak cards",
+    badgeLabel: "Read-only Apple Health",
     accentColor: "#A3C6FF",
     icon: FlaskConical,
   },
   {
     id: "clinical",
     tag: "Continuity & Care",
-    title: "Streak Shield, Refill Radar & Doctor PDF",
+    title: "Freshness, Cost, Caregiver Circle & Doctor PDF",
     summary:
-      "Pause guilt-free while sick or fasting, forecast exact bottle run-out dates, and share a 1-page clinician report.",
+      "Forecast refill dates, track monthly spend and opened-bottle potency, share routines with family, and export a 1-page clinician PDF.",
     detail:
-      "Tracks bottle expiration & post-opening freshness, switches between family Care Profiles, and generates a clean PDF summary for doctor visits.",
+      "Monitors post-opening freshness windows (60d probiotics, 90d fish oil), protects streaks during sick days or fasting with Streak Shield, supports cross-account Caregiver Circle alerts, and exports JSON, CSV, or Doctor PDFs.",
     screenImage: "/images/app-screens/regimen.webp",
     screenAlt:
-      "Pilloo native iOS My Supplements Regimen screen showing Vitamin D3 + K2 42 left and Omega-3 Ultra Pure 18 left Time to refill cards",
-    badgeLabel: "Refill Radar · 18 left",
+      "Pilloo native iOS My Supplements Regimen screen showing Vitamin D3 + K2 inventory count and Omega-3 Time to refill badge",
+    badgeLabel: "Refill Radar & Doctor PDF",
     accentColor: "#34D399",
     icon: FileText,
   },
@@ -142,7 +142,7 @@ export function AppShowcaseSection() {
       : active.screenAlt;
 
   const currentBadgeLabel =
-    isOneTap && liveTaken ? "All done · 100% taken" : active.badgeLabel;
+    isOneTap && liveTaken ? "All done · Tap to undo" : active.badgeLabel;
 
   return (
     <section
@@ -150,7 +150,6 @@ export function AppShowcaseSection() {
       className="relative bg-[#050506] py-24 sm:py-32 text-white border-t border-white/[0.06]"
     >
       <div className="mx-auto max-w-[1140px] px-6 sm:px-8">
-        {/* Section Heading */}
         <div className="max-w-2xl">
           <RevealBlock preset="eyebrow">
             <EyebrowPill label="Inside Pilloo" />
@@ -162,16 +161,14 @@ export function AppShowcaseSection() {
           />
           <RevealBlock preset="intro" delay={0.14}>
             <p className="mt-4 text-[13.5px] sm:text-[15px] leading-relaxed text-[#8B8D98]">
-              Every screen inside Pilloo is engineered around real supplement
-              science — tap any feature below to inspect how it works in your
-              hand.
+              Native SwiftUI speed across iPhone, Dynamic Island, and Apple
+              Watch — select any capability below to inspect the real iOS
+              screen.
             </p>
           </RevealBlock>
         </div>
 
-        {/* 2-Column Interactive Showcase */}
         <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          {/* LEFT: 3D Brushed Silver-Titanium iPhone Hardware Mockup displaying REAL native iOS Pilloo app screens */}
           <div className="lg:col-span-6 lg:sticky lg:top-24">
             <IPhoneMockup
               nativeScreen
@@ -223,7 +220,6 @@ export function AppShowcaseSection() {
                     className="object-cover object-top select-none"
                   />
 
-                  {/* Interactive hotspot aligned directly over the real iOS "Take" / "Undo" button on the Today screen */}
                   {isOneTap && (
                     <button
                       type="button"
@@ -245,7 +241,6 @@ export function AppShowcaseSection() {
             </IPhoneMockup>
           </div>
 
-          {/* RIGHT: Clear, Structured 6-Feature Explanation List */}
           <div className="lg:col-span-6 space-y-2.5">
             {APP_FEATURES.map((feat, idx) => {
               const Icon = feat.icon;
@@ -293,7 +288,7 @@ export function AppShowcaseSection() {
                           </span>
                           {feat.title}
                         </span>
-                        <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-white/60">
+                        <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-white/65">
                           {feat.tag}
                         </span>
                       </div>
@@ -320,7 +315,7 @@ export function AppShowcaseSection() {
                               duration: 0.25,
                               ease: [0.22, 1, 0.36, 1],
                             }}
-                            className="overflow-hidden pt-2 text-[12.5px] leading-relaxed text-white/60"
+                            className="overflow-hidden pt-2 text-[12.5px] leading-relaxed text-white/65"
                           >
                             {feat.detail}
                           </motion.p>

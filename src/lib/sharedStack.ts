@@ -171,7 +171,298 @@ export async function resolveSharedStack(
     }
   }
 
-  return decodeFallbackStack(fallbackParam, slug);
+  const decoded = decodeFallbackStack(fallbackParam, slug);
+  if (decoded) return decoded;
+
+  return getCuratedSampleStack(slug);
+}
+
+export interface CuratedStackCard {
+  slug: string;
+  goalTag: string;
+  title: string;
+  summary: string;
+  highlight: string;
+  payload: SharedStackPayload;
+}
+
+export const CURATED_SAMPLE_STACKS: CuratedStackCard[] = [
+  {
+    slug: "foundational-daily",
+    goalTag: "Daily Core",
+    title: "Foundational Daily",
+    summary:
+      "Three evidence-backed core nutrients timed around dietary fat and evening relaxation, comfortably inside NIH upper limits.",
+    highlight: "Fat-soluble meal pairing · 0 NIH UL flags",
+    payload: {
+      id: "sample-foundational-daily",
+      slug: "foundational-daily",
+      ownerDisplayName: "Pilloo Blueprint",
+      title: "Foundational Daily",
+      goalTag: "Daily Core",
+      streakDays: 0,
+      safetySummary: "0 NIH upper-limit flags · Fat-soluble meal paired",
+      viewCount: 0,
+      copyCount: 0,
+      isServerBacked: false,
+      items: [
+        {
+          id: "fd-d3k2",
+          name: "Vitamin D3 + K2",
+          strength: "2,000 IU / 100 mcg",
+          serving: "1 Softgel",
+          category: "softgel",
+          icon: "sunny",
+          timeOfDay: "08:30",
+          timeWindow: "morning",
+          mealCondition: "With breakfast",
+          pillColorHex: 0xf2c249,
+          pillShape: "softgel",
+        },
+        {
+          id: "fd-omega",
+          name: "Omega-3 EPA/DHA",
+          strength: "1,000 mg",
+          serving: "2 Softgels",
+          category: "softgel",
+          icon: "water_drop",
+          timeOfDay: "12:30",
+          timeWindow: "afternoon",
+          mealCondition: "With lunch",
+          pillColorHex: 0xd9822b,
+          pillShape: "softgel",
+        },
+        {
+          id: "fd-mag",
+          name: "Magnesium Glycinate",
+          strength: "200 mg",
+          serving: "2 Capsules",
+          category: "capsule",
+          icon: "bedtime",
+          timeOfDay: "21:00",
+          timeWindow: "evening",
+          mealCondition: "Before bed",
+          pillColorHex: 0x6ba6ff,
+          pillShape: "capsule",
+        },
+      ],
+    },
+  },
+  {
+    slug: "deep-sleep-hrv",
+    goalTag: "N-of-1 Trial",
+    title: "Deep Sleep & HRV Wind-Down",
+    summary:
+      "Structured evening protocol built to test against Apple Health sleep duration and overnight HRV in a 14-day trial.",
+    highlight: "14-day HealthKit HRV trial ready",
+    payload: {
+      id: "sample-deep-sleep-hrv",
+      slug: "deep-sleep-hrv",
+      ownerDisplayName: "Pilloo Blueprint",
+      title: "Deep Sleep & HRV Wind-Down",
+      goalTag: "Sleep",
+      streakDays: 0,
+      safetySummary: "Chelated evening forms · Supplemental Mg under 350 mg NIH UL",
+      viewCount: 0,
+      copyCount: 0,
+      isServerBacked: false,
+      items: [
+        {
+          id: "ds-mag",
+          name: "Magnesium Glycinate",
+          strength: "200 mg",
+          serving: "2 Capsules",
+          category: "capsule",
+          icon: "bedtime",
+          timeOfDay: "21:00",
+          timeWindow: "evening",
+          mealCondition: "30m before bed",
+          pillColorHex: 0xb67df5,
+          pillShape: "capsule",
+        },
+        {
+          id: "ds-theanine",
+          name: "L-Theanine",
+          strength: "200 mg",
+          serving: "1 Capsule",
+          category: "capsule",
+          icon: "spa",
+          timeOfDay: "21:00",
+          timeWindow: "evening",
+          mealCondition: "30m before bed",
+          pillColorHex: 0x35b276,
+          pillShape: "capsule",
+        },
+        {
+          id: "ds-glycine",
+          name: "Glycine Powder",
+          strength: "3 g",
+          serving: "1 Scoop",
+          category: "powder",
+          icon: "water_drop",
+          timeOfDay: "21:15",
+          timeWindow: "evening",
+          mealCondition: "In warm tea or water",
+          pillColorHex: 0xf7f8fa,
+          pillShape: "scoop",
+        },
+      ],
+    },
+  },
+  {
+    slug: "rx-safe-morning",
+    goalTag: "Absorption & Rx Spacing",
+    title: "Coffee & Mineral-Spaced Stack",
+    summary:
+      "Separates non-heme iron by 2+ hours from morning espresso and pairs it with Vitamin C, while placing fat-soluble D3 and Omega-3 with lunch.",
+    highlight: "2h coffee buffer · Iron + Vitamin C synergy",
+    payload: {
+      id: "sample-rx-safe-morning",
+      slug: "rx-safe-morning",
+      ownerDisplayName: "Pilloo Blueprint",
+      title: "Coffee & Mineral-Spaced Stack",
+      goalTag: "Absorption",
+      streakDays: 0,
+      safetySummary: "Iron spaced 2h after coffee & 4h from calcium/thyroid Rx",
+      viewCount: 0,
+      copyCount: 0,
+      isServerBacked: false,
+      items: [
+        {
+          id: "rx-iron",
+          name: "Iron Bisglycinate",
+          strength: "25 mg",
+          serving: "1 Capsule",
+          category: "capsule",
+          icon: "shield",
+          timeOfDay: "10:30",
+          timeWindow: "morning",
+          mealCondition: "2h after coffee",
+          pillColorHex: 0xf05d72,
+          pillShape: "capsule",
+        },
+        {
+          id: "rx-vitc",
+          name: "Vitamin C",
+          strength: "500 mg",
+          serving: "1 Capsule",
+          category: "capsule",
+          icon: "shield",
+          timeOfDay: "10:30",
+          timeWindow: "morning",
+          mealCondition: "With Iron for uptake",
+          pillColorHex: 0xff8c42,
+          pillShape: "capsule",
+        },
+        {
+          id: "rx-d3",
+          name: "Vitamin D3 + K2",
+          strength: "2,000 IU / 100 mcg",
+          serving: "1 Softgel",
+          category: "softgel",
+          icon: "sunny",
+          timeOfDay: "13:00",
+          timeWindow: "afternoon",
+          mealCondition: "With lunch",
+          pillColorHex: 0xf2c249,
+          pillShape: "softgel",
+        },
+        {
+          id: "rx-mag",
+          name: "Magnesium Glycinate",
+          strength: "200 mg",
+          serving: "2 Capsules",
+          category: "capsule",
+          icon: "bedtime",
+          timeOfDay: "21:00",
+          timeWindow: "evening",
+          mealCondition: "Before bed",
+          pillColorHex: 0x6ba6ff,
+          pillShape: "capsule",
+        },
+      ],
+    },
+  },
+  {
+    slug: "plant-based-essentials",
+    goalTag: "Plant-Based",
+    title: "Plant-Based Essentials",
+    summary:
+      "Covers common vegan and vegetarian gaps — B12, Algae DHA/EPA, Lichen D3, and moderate Zinc — without mineral competition.",
+    highlight: "Zinc spaced from morning minerals · NIH-checked",
+    payload: {
+      id: "sample-plant-based-essentials",
+      slug: "plant-based-essentials",
+      ownerDisplayName: "Pilloo Blueprint",
+      title: "Plant-Based Essentials",
+      goalTag: "Plant-Based",
+      streakDays: 0,
+      safetySummary: "0 mineral conflicts · Zinc & D3 within NIH limits",
+      viewCount: 0,
+      copyCount: 0,
+      isServerBacked: false,
+      items: [
+        {
+          id: "pb-b12",
+          name: "Vitamin B12 (Methylcobalamin)",
+          strength: "500 mcg",
+          serving: "1 Tablet",
+          category: "tablet",
+          icon: "sunny",
+          timeOfDay: "08:00",
+          timeWindow: "morning",
+          mealCondition: "With breakfast",
+          pillColorHex: 0xe78fb3,
+          pillShape: "roundTablet",
+        },
+        {
+          id: "pb-algae",
+          name: "Algae Omega-3 (DHA/EPA)",
+          strength: "600 mg",
+          serving: "2 Softgels",
+          category: "softgel",
+          icon: "spa",
+          timeOfDay: "12:30",
+          timeWindow: "afternoon",
+          mealCondition: "With lunch",
+          pillColorHex: 0x35b276,
+          pillShape: "softgel",
+        },
+        {
+          id: "pb-d3",
+          name: "Vegan Vitamin D3 (Lichen)",
+          strength: "2,000 IU",
+          serving: "1 Capsule",
+          category: "capsule",
+          icon: "sunny",
+          timeOfDay: "12:30",
+          timeWindow: "afternoon",
+          mealCondition: "With lunch",
+          pillColorHex: 0xf2c249,
+          pillShape: "capsule",
+        },
+        {
+          id: "pb-zinc",
+          name: "Zinc Picolinate",
+          strength: "15 mg",
+          serving: "1 Capsule",
+          category: "capsule",
+          icon: "shield",
+          timeOfDay: "18:30",
+          timeWindow: "evening",
+          mealCondition: "With dinner",
+          pillColorHex: 0xf7f8fa,
+          pillShape: "capsule",
+        },
+      ],
+    },
+  },
+];
+
+export function getCuratedSampleStack(slug: string): SharedStackPayload | null {
+  const clean = slug.trim().toLowerCase();
+  const match = CURATED_SAMPLE_STACKS.find((s) => s.slug === clean);
+  return match ? match.payload : null;
 }
 
 export function hexToCssColor(hex?: number | null): string {

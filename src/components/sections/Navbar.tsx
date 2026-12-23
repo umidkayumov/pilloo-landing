@@ -6,11 +6,12 @@ import { Menu, X } from "lucide-react";
 import { PillooBrand } from "@/components/PillooUI";
 
 const NAV_LINKS = [
-  { label: "Features", href: "#features" },
   { label: "Why Pilloo", href: "#why-pilloo" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Stories", href: "#stories" },
-  { label: "Posts", href: "#posts" },
+  { label: "Features", href: "#features" },
+  { label: "Sample Stacks", href: "#stacks" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Privacy", href: "#privacy" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export function Navbar() {
@@ -28,7 +29,7 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#050506]/82 border-b border-white/[0.07] backdrop-blur-xl py-3.5"
+          ? "bg-[#050506]/85 border-b border-white/[0.07] backdrop-blur-xl py-3.5"
           : "bg-transparent py-6"
       }`}
     >
@@ -41,8 +42,7 @@ export function Navbar() {
           <PillooBrand size="md" />
         </a>
 
-        {/* Bare, airy center nav matching Paceform Image 7 */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-9">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
@@ -54,23 +54,21 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right ruby-crimson Get Started button matching Paceform Image 7 */}
-        <div className="hidden md:block">
+        <div className="hidden lg:block">
           <a
-            href="#footer-cta"
+            href="#waitlist"
             className="pf-btn-ruby inline-flex items-center justify-center rounded-full px-5 py-2 text-[13px] font-medium text-white transition-all duration-200 hover:scale-[1.02]"
           >
-            Get Started
+            Join Waitlist
           </a>
         </div>
 
-        {/* Mobile menu trigger */}
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white backdrop-blur-md md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/35 text-white backdrop-blur-md lg:hidden cursor-pointer"
         >
           {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
         </button>
@@ -83,7 +81,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mx-4 mt-3 rounded-3xl border border-white/10 bg-[#0A0A0C]/95 p-4 backdrop-blur-2xl md:hidden"
+            className="mx-4 mt-3 rounded-3xl border border-white/10 bg-[#0A0A0C]/95 p-4 backdrop-blur-2xl lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
@@ -97,11 +95,11 @@ export function Navbar() {
                 </a>
               ))}
               <a
-                href="#footer-cta"
+                href="#waitlist"
                 onClick={() => setMobileOpen(false)}
                 className="pf-btn-ruby mt-2 rounded-full py-2.5 text-center text-sm font-medium text-white"
               >
-                Get Started
+                Join Waitlist
               </a>
             </div>
           </motion.div>
