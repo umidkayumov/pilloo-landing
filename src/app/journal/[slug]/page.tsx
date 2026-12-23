@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Clock, ExternalLink } from "lucide-react";
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `https://pilloo.app/journal/${article.slug}`,
       siteName: "Pilloo",
       type: "article",
+      images: [{ url: article.image, alt: article.imageAlt }],
     },
   };
 }
@@ -92,6 +94,25 @@ export default async function JournalArticlePage({ params }: PageProps) {
         <p className="mt-4 text-[15px] leading-relaxed text-[#9A9CA8]">
           {article.excerpt}
         </p>
+
+        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[24px] border border-white/10 bg-[#0E0E12]">
+          <Image
+            src={article.image}
+            alt={article.imageAlt}
+            fill
+            unoptimized
+            priority
+            sizes="(max-width: 780px) 100vw, 780px"
+            className="object-cover object-center"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(5,5,6,0.08) 0%, rgba(5,5,6,0.5) 100%)",
+            }}
+          />
+        </div>
 
         {/* Key Takeaways */}
         <section

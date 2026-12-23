@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/hero-wellness-hd.webp",
+        url: "/images/hero-stravo.webp",
         alt: "Pilloo — Daily supplement routine and safety for iPhone and Apple Watch",
       },
     ],
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Pilloo — Supplement routines, NIH safety checks & 1-tap iOS logging",
     description:
       "Native iOS & Apple Watch supplement tracker with free NIH DSLD barcode lookup, Rx & upper-limit screening, live Coffee Buffer, and optional on-device Gemma 4 offline AI.",
-    images: ["/images/hero-wellness-hd.webp"],
+    images: ["/images/hero-stravo.webp"],
   },
 };
 

@@ -1,9 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { CrimsonArrowCTA, EyebrowPill } from "@/components/PillooUI";
-import { BlurRevealText, RevealBlock } from "@/components/TextReveal";
+import {
+  CrimsonArrowCTA,
+  EyebrowPill,
+  PillooBrand,
+} from "@/components/PillooUI";
+import {
+  BlurRevealText,
+  PICO_TEXT_SPRING,
+  PICO_VIEWPORT,
+  RevealBlock,
+} from "@/components/TextReveal";
+
+const MANIFESTO_WORDS = ["Scan.", "Check.", "Time.", "Log.", "Verify."];
 
 const FAQS = [
   {
@@ -34,88 +46,169 @@ const FAQS = [
 ];
 
 export function ManifestoAndFaqSection() {
+  const [activeWord, setActiveWord] = useState(2);
   const prefersReduced = useReducedMotion();
 
   return (
-    <section
-      id="faq"
-      aria-labelledby="faq-heading"
-      className="relative bg-[#050506] py-24 sm:py-32 text-white border-t border-white/[0.06]"
-    >
-      <div className="mx-auto max-w-[1140px] px-6 sm:px-8">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-          <div className="flex flex-col justify-between lg:col-span-5">
-            <div>
-              <RevealBlock preset="eyebrow">
-                <EyebrowPill label="FAQs" />
-              </RevealBlock>
-              <BlurRevealText
-                as="h2"
-                id="faq-heading"
-                lines={["Straight answers", "before you join."]}
-                className="mt-5 text-3xl sm:text-[2.85rem] font-normal leading-[1.1] tracking-[-0.035em] text-white"
-              />
-              <RevealBlock preset="intro" delay={0.12}>
-                <p className="mt-4 max-w-[340px] text-[13.5px] leading-relaxed text-[#8B8D98]">
-                  Pricing, privacy, clinical sources, and platform support —
-                  everything you need to know about Pilloo.
-                </p>
-              </RevealBlock>
+    <>
+      {/* Full-Bleed Sunset Motion-Blur Kinetic Manifesto Band */}
+      <section className="relative overflow-hidden bg-[#050506]">
+        <div className="relative min-h-[420px] sm:min-h-[500px] flex items-center">
+          <Image
+            src="/images/manifesto-motion.jpg"
+            alt=""
+            aria-hidden="true"
+            fill
+            sizes="100vw"
+            className="pointer-events-none object-cover object-center"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(255,140,120,0.08) 0%, rgba(16,8,14,0.22) 55%, #050506 100%)",
+            }}
+          />
+
+          <div className="relative z-10 mx-auto grid w-full max-w-[1140px] grid-cols-1 items-center gap-10 px-6 py-20 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <PillooBrand size="lg" />
             </div>
 
-            <div className="mt-12 lg:mt-20">
-              <p className="text-[12.5px] leading-relaxed text-[#8B8D98]">
-                Have a question about your stack, beta access, or privacy?
-                <br />
-                Email us directly at{" "}
-                <a
-                  href="mailto:support@pilloo.app"
-                  className="text-white/90 underline underline-offset-4 hover:text-white"
-                >
-                  support@pilloo.app
-                </a>
-                .
-              </p>
-              <div className="mt-4">
-                <CrimsonArrowCTA
-                  label="Email Support"
-                  href="mailto:support@pilloo.app"
+            <motion.div
+              initial={prefersReduced ? false : "hidden"}
+              whileInView="visible"
+              viewport={PICO_VIEWPORT}
+              className="lg:col-span-6 flex flex-col items-start lg:pl-16"
+            >
+              {MANIFESTO_WORDS.map((word, idx) => {
+                const isLit = idx === activeWord;
+                return (
+                  <motion.div
+                    key={word}
+                    variants={
+                      prefersReduced
+                        ? undefined
+                        : {
+                            hidden: {
+                              opacity: 0,
+                              y: 20,
+                              filter: "blur(8px)",
+                            },
+                            visible: {
+                              opacity: 1,
+                              y: 0,
+                              filter: "blur(0px)",
+                              transition: {
+                                ...PICO_TEXT_SPRING,
+                                delay: idx * 0.06,
+                              },
+                            },
+                          }
+                    }
+                  >
+                    <button
+                      type="button"
+                      onMouseEnter={() => setActiveWord(idx)}
+                      onFocus={() => setActiveWord(idx)}
+                      onClick={() => setActiveWord(idx)}
+                      className={`text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.08] tracking-[-0.035em] transition-all duration-300 cursor-pointer ${
+                        isLit
+                          ? "text-white drop-shadow-[0_0_24px_rgba(255,255,255,0.45)]"
+                          : "text-white/32 hover:text-white/70"
+                      }`}
+                    >
+                      {word}
+                    </button>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Accessible Smooth Accordion FAQ Section */}
+      <section
+        id="faq"
+        aria-labelledby="faq-heading"
+        className="relative bg-[#050506] py-24 sm:py-32 text-white"
+      >
+        <div className="mx-auto max-w-[1140px] px-6 sm:px-8">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
+            <div className="flex flex-col justify-between lg:col-span-5">
+              <div>
+                <RevealBlock preset="eyebrow">
+                  <EyebrowPill label="FAQs" />
+                </RevealBlock>
+                <BlurRevealText
+                  as="h2"
+                  id="faq-heading"
+                  lines={["Straight answers", "before you join."]}
+                  className="mt-5 text-3xl sm:text-[2.85rem] font-normal leading-[1.1] tracking-[-0.035em] text-white"
                 />
+                <RevealBlock preset="intro" delay={0.12}>
+                  <p className="mt-4 max-w-[340px] text-[13.5px] leading-relaxed text-[#8B8D98]">
+                    Pricing, privacy, clinical sources, and platform support —
+                    everything you need to know about Pilloo.
+                  </p>
+                </RevealBlock>
+              </div>
+
+              <div className="mt-12 lg:mt-20">
+                <p className="text-[12.5px] leading-relaxed text-[#8B8D98]">
+                  Have a question about your stack, beta access, or privacy?
+                  <br />
+                  Email us directly at{" "}
+                  <a
+                    href="mailto:support@pilloo.app"
+                    className="text-white/90 underline underline-offset-4 hover:text-white"
+                  >
+                    support@pilloo.app
+                  </a>
+                  .
+                </p>
+                <div className="mt-4">
+                  <CrimsonArrowCTA
+                    label="Email Support"
+                    href="mailto:support@pilloo.app"
+                  />
+                </div>
               </div>
             </div>
-          </div>
 
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="pf-faq relative lg:col-span-7"
-          >
-            {FAQS.map((item) => (
-              <details
-                key={item.q}
-                open={item.defaultOpen}
-                className="group py-6 first:pt-2"
-              >
-                <summary className="flex items-center justify-between gap-6 text-left text-base sm:text-[17px] font-normal tracking-[-0.015em] text-white/92 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ED1F43]">
-                  <span>{item.q}</span>
-                  <span
-                    aria-hidden="true"
-                    className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/14 bg-white/[0.03] transition-colors group-hover:border-white/30"
-                  >
-                    <span className="h-[1.2px] w-3 bg-white/75" />
-                    <span className="faq-plus-v absolute h-3 w-[1.2px] bg-white/75 transition-all duration-200" />
-                  </span>
-                </summary>
-                <p className="pt-3.5 pr-12 text-[13.5px] leading-[1.68] text-[#9A9CA8]">
-                  {item.a}
-                </p>
-              </details>
-            ))}
-          </motion.div>
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="pf-faq relative lg:col-span-7"
+            >
+              {FAQS.map((item) => (
+                <details
+                  key={item.q}
+                  open={item.defaultOpen}
+                  className="group py-6 first:pt-2"
+                >
+                  <summary className="flex items-center justify-between gap-6 text-left text-base sm:text-[17px] font-normal tracking-[-0.015em] text-white/92 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ED1F43]">
+                    <span>{item.q}</span>
+                    <span
+                      aria-hidden="true"
+                      className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/14 bg-white/[0.03] transition-colors group-hover:border-white/30"
+                    >
+                      <span className="h-[1.2px] w-3 bg-white/75" />
+                      <span className="faq-plus-v absolute h-3 w-[1.2px] bg-white/75 transition-all duration-200" />
+                    </span>
+                  </summary>
+                  <p className="pt-3.5 pr-12 text-[13.5px] leading-[1.68] text-[#9A9CA8]">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </motion.div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

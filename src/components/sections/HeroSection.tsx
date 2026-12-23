@@ -96,13 +96,13 @@ export function HeroSection() {
   return (
     <section id="top" ref={sectionRef} className="relative bg-[#050506]">
       <div className="relative min-h-[90vh] lg:min-h-[94vh] flex flex-col justify-center overflow-hidden pt-28 pb-20 sm:pt-32">
-        {/* Authentic supplement routine photography (softgel + water + Apple Watch) */}
+        {/* Original full-bleed Stravo motion hero image with subtle parallax */}
         <motion.div
           style={prefersReduced ? undefined : { y: bgY }}
           className="pointer-events-none absolute inset-0 z-0"
         >
           <Image
-            src="/images/hero-wellness-hd.webp"
+            src="/images/hero-stravo.webp"
             alt=""
             aria-hidden="true"
             fill
@@ -110,20 +110,20 @@ export function HeroSection() {
             unoptimized
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-[66%_22%] sm:object-[center_20%] scale-[1.03]"
+            className="object-cover object-[60%_22%] sm:object-[center_20%] scale-[1.04]"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(5,5,6,0.58) 0%, rgba(5,5,6,0.22) 26%, rgba(5,5,6,0.28) 62%, rgba(5,5,6,0.82) 88%, #050506 100%)",
+                "linear-gradient(180deg, rgba(5,5,6,0.52) 0%, rgba(5,5,6,0.12) 22%, rgba(5,5,6,0.1) 62%, rgba(5,5,6,0.72) 88%, #050506 100%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(98deg, rgba(5,5,6,0.88) 0%, rgba(5,5,6,0.62) 46%, rgba(5,5,6,0.22) 100%)",
+                "linear-gradient(100deg, rgba(10,14,18,0.68) 0%, rgba(10,14,18,0.34) 46%, rgba(5,5,6,0.2) 100%)",
             }}
           />
         </motion.div>

@@ -170,23 +170,22 @@ export function HowItWorksSection() {
             </div>
           </div>
 
-          {/* Right Supplement Studio Frame (replaces tunnel runner) */}
+          {/* Right Atmospheric Tunnel Frame with Stacked Glass Widgets */}
           <div className="lg:col-span-7">
-            <div className="relative flex min-h-[470px] sm:min-h-[530px] items-center justify-center overflow-hidden rounded-[34px] border border-white/10 bg-[#0D0A0B] p-6 sm:p-10">
+            <div className="relative flex min-h-[470px] sm:min-h-[530px] items-center justify-center overflow-hidden rounded-[34px] border border-white/10 bg-[#140907] p-6 sm:p-10">
               <Image
-                src="/images/post-absorption.webp"
+                src="/images/steps-motion.jpg"
                 alt=""
                 aria-hidden="true"
                 fill
-                unoptimized
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="pointer-events-none object-cover object-center opacity-55"
+                className="pointer-events-none object-cover object-center opacity-90"
               />
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    "radial-gradient(circle at center, rgba(16,8,10,0.22) 0%, rgba(5,5,6,0.78) 100%)",
+                    "radial-gradient(circle at center, rgba(16,8,6,0.12) 0%, rgba(5,5,6,0.62) 100%)",
                 }}
               />
 

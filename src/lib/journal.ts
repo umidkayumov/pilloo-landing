@@ -15,6 +15,8 @@ export interface JournalArticle {
   date: string;
   title: string;
   excerpt: string;
+  image: string;
+  imageAlt: string;
   accent: string;
   takeaways: string[];
   sections: JournalSection[];
@@ -30,6 +32,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: "Why Morning Coffee and Iron Compete — And How the 2-Hour Rule Works",
     excerpt:
       "Polyphenols in coffee and tea bind non-heme iron in the gut, while calcium and zinc share the same uptake pathway. Here is how to space doses cleanly.",
+    image: "/images/post-absorption.webp",
+    imageAlt:
+      "Macro dark-studio ring of translucent amber Omega-3 softgels, pearl magnesium capsules, and metallic supplement capsules",
     accent: "#ED1F43",
     takeaways: [
       "Separate non-heme iron from coffee, tea, calcium, zinc, and magnesium by at least 2 hours.",
@@ -82,6 +87,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: "Testing Magnesium in a 14-Day Self-Experiment With Apple Health HRV",
     excerpt:
       "Most people keep reordering sleep supplements without checking whether they actually move the needle. Here is how to run a clean 14-day N-of-1 trial.",
+    image: "/images/post-hrv.webp",
+    imageAlt:
+      "Long-exposure cobalt-blue motion photograph illustrating nocturnal recovery and HRV balance",
     accent: "#7C3BF6",
     takeaways: [
       "Capture at least 7 days of baseline sleep duration, overnight HRV, and subjective sleep feel before adding a new bottle.",
@@ -130,6 +138,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     title: "Closing the Loop With Bloodwork: Tracking Vitamin D, Ferritin, and B12",
     excerpt:
       "Supplement stacks shouldn't run on autopilot forever. Learn which blood markers pair with common supplements and when to retest with your doctor.",
+    image: "/images/post-biomarkers.webp",
+    imageAlt:
+      "Golden-hour endurance photograph representing biomarker readiness and sustained energy",
     accent: "#F59E0B",
     takeaways: [
       "Treat bloodwork as a before-and-after checkpoint — retest key markers with your clinician roughly 90 days after a dose adjustment.",

@@ -87,19 +87,18 @@ export function BentoFeaturesSection() {
             className="pf-bento-card pf-bento-card-photo group flex min-h-[600px] flex-col justify-between overflow-hidden bg-[#080608] p-6 sm:p-8 lg:col-span-5"
           >
             <Image
-              src="/images/holding-pill-iphone.webp"
+              src="/images/bento-progress.jpg"
               alt=""
               aria-hidden="true"
               fill
-              unoptimized
               sizes="(max-width: 1024px) 100vw, 42vw"
-              className="pointer-events-none object-cover object-center opacity-80 transition-transform duration-700 group-hover:scale-[1.03]"
+              className="pointer-events-none object-cover object-center opacity-90 transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(16,8,12,0.34) 0%, rgba(16,8,12,0.28) 45%, rgba(6,5,7,0.96) 88%)",
+                  "linear-gradient(180deg, rgba(240,188,166,0.16) 0%, rgba(16,8,12,0.12) 45%, rgba(6,5,7,0.96) 90%)",
               }}
             />
 
